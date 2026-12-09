@@ -15,6 +15,9 @@
     $('#file-count').textContent = state.files.length + (state.files.length === 1 ? ' file' : ' files');
     $('#clear-files').disabled = !state.files.length || state.busy;
     $('#process-btn').disabled = !state.files.length || state.busy;
+    document.querySelectorAll('.remove-image, #file-input, #format, #quality, #crop-ratio, #max-width, #max-height, #background, #rotation, #flip-h, #flip-v, #brightness, #contrast, #reset-settings').forEach((control) => {
+      control.disabled = state.busy;
+    });
   };
   const renderFiles = () => {
     const grid = $('#file-grid'); grid.replaceChildren();
@@ -95,12 +98,13 @@
   });
   const processOne = async (entry, opts) => {
     const bitmap = await loadBitmap(entry.file);
+    let oriented = null;
+    let output = null;
     try {
-      const rotated = Math.abs(opts.rotation % Math.PI) > .001;
       const swap = Math.abs(Math.round(opts.rotation / (Math.PI / 2)) % 2) === 1;
       const orientedW = swap ? bitmap.height : bitmap.width;
       const orientedH = swap ? bitmap.width : bitmap.height;
-      const oriented = document.createElement('canvas');
+      oriented = document.createElement('canvas');
       oriented.width = orientedW; oriented.height = orientedH;
       const ctx = oriented.getContext('2d', { alpha: true });
       if (!ctx) throw new Error('Canvas is unavailable in this browser.');
@@ -117,7 +121,7 @@
       const scale = Math.min(1, maxW / targetW, maxH / targetH);
       targetW = Math.max(1, Math.round(targetW * scale)); targetH = Math.max(1, Math.round(targetH * scale));
       if (targetW * targetH > MAX_PIXELS) throw new Error('Output dimensions are too large. Reduce the maximum width or height.');
-      const output = document.createElement('canvas'); output.width = targetW; output.height = targetH;
+      output = document.createElement('canvas'); output.width = targetW; output.height = targetH;
       const out = output.getContext('2d', { alpha: opts.format !== 'image/jpeg' });
       if (!out) throw new Error('Canvas export is unavailable.');
       if (opts.format === 'image/jpeg') { out.fillStyle = opts.background; out.fillRect(0, 0, targetW, targetH); }
@@ -126,9 +130,12 @@
       const blob = await canvasBlob(output, opts.format, opts.quality);
       const ext = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/avif': 'avif' })[opts.format];
       const outputName = safeBase(entry.file.name) + '-imagekit.' + ext;
-      output.width = output.height = oriented.width = oriented.height = 1;
       return { blob, name: outputName, width: targetW, height: targetH };
-    } finally { if (bitmap.close) bitmap.close(); }
+    } finally {
+      if (output) output.width = output.height = 1;
+      if (oriented) oriented.width = oriented.height = 1;
+      if (bitmap.close) bitmap.close();
+    }
   };
   const addResultLink = (parent, output) => {
     const row = document.createElement('div'); row.className = 'result-item';
