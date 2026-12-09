@@ -25,3 +25,5 @@ jobs:
           node-version: 22
       - name: Validate application JavaScript
         run: node --check assets/js/app.js
+      - name: Run runtime contract checks
+        run: node tests/runtime-contract.test.js
