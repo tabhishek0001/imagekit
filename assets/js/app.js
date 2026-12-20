@@ -197,6 +197,7 @@
   $('#reset-settings').addEventListener('click', () => {
     $('#format').value = 'image/webp'; $('#quality').value = 82; $('#crop-ratio').value = 'free'; $('#max-width').value = ''; $('#max-height').value = ''; $('#background').value = '#ffffff'; $('#rotation').value = '0'; $('#flip-h').checked = false; $('#flip-v').checked = false; $('#brightness').value = 100; $('#contrast').value = 100; updateRangeLabels(); clearOutputs(); setStatus('Output settings reset.');
   });
-  $('#year').textContent = new Date().getFullYear();
+  const yearElement = $('#year');
+  if (yearElement) yearElement.textContent = new Date().getFullYear();
   updateRangeLabels(); renderFiles();
 })();

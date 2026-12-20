@@ -27,3 +27,5 @@ jobs:
         run: node --check assets/js/app.js
       - name: Run runtime contract checks
         run: node tests/runtime-contract.test.js
+      - name: Run SEO contract checks
+        run: node tests/seo-contract.test.js

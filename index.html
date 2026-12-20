@@ -3,12 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8fc">
+  <meta name="theme-color" content="#047857">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://www.docsansar.com/imagekit/">
   <meta name="description" content="Compress, resize, crop and convert images in your browser. Process multiple images privately with ImageKit.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ImageKit — Everyday image tools">
+  <meta property="og:site_name" content="Doc Sansar">
+  <meta property="og:url" content="https://www.docsansar.com/imagekit/">
+
   <meta property="og:description" content="Compress, resize, crop and convert images directly in your browser.">
-  <title>ImageKit — Everyday image tools</title>
+  <title>Free Online Image Tools – Compress, Resize, Crop & Convert | Doc Sansar</title>
+  <meta property="og:title" content="Free Online Image Tools – ImageKit | Doc Sansar">
+  <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
@@ -33,13 +39,7 @@
   </section>
   <section class="container pb-5">
     <div class="section-heading mb-3"><div><span class="eyebrow">IMAGE TOOLBOX</span><h2 class="h3 fw-bold mt-2 mb-1">Edit and export images</h2><p class="text-secondary mb-0">Add images, choose your output settings and process them together.</p></div></div>
-    <div class="row g-3 mb-4">
-      <div class="col-6 col-lg-3"><div class="feature-card"><span class="feature-icon purple"><i class="fa-solid fa-compress"></i></span><strong>Compress</strong><small>Reduce file size with quality controls.</small></div></div>
-      <div class="col-6 col-lg-3"><div class="feature-card"><span class="feature-icon blue"><i class="fa-solid fa-up-down-left-right"></i></span><strong>Resize</strong><small>Set exact dimensions and keep proportions.</small></div></div>
-      <div class="col-6 col-lg-3"><div class="feature-card"><span class="feature-icon orange"><i class="fa-solid fa-crop-simple"></i></span><strong>Crop & edit</strong><small>Crop ratios, rotate, flip and adjust.</small></div></div>
-      <div class="col-6 col-lg-3"><div class="feature-card"><span class="feature-icon green"><i class="fa-solid fa-arrows-rotate"></i></span><strong>Convert</strong><small>Export as JPEG, PNG or WebP.</small></div></div>
-    </div>
-    <div class="workspace card border-0 shadow-sm">
+    <div class="workspace card border-0 shadow-sm" id="workspace">
       <div class="workspace-head d-flex flex-wrap align-items-center justify-content-between gap-2">
         <div><span class="eyebrow">WORKSPACE</span><h2 class="h4 fw-bold mb-0 mt-1">Image settings</h2></div>
         <span class="local-badge"><i class="fa-solid fa-shield-halved me-1"></i> Local processing</span>
@@ -82,6 +82,19 @@
         <div class="progress mt-3" id="progress-wrap" hidden><div class="progress-bar" id="progress-bar" role="progressbar" style="width:0%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div>
         <div id="result-area" class="result-area mt-3" hidden></div>
       </div>
+    </div>
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-lg-3"><div class="feature-card"><span class="feature-icon purple"><i class="fa-solid fa-compress"></i></span><strong>Compress</strong><small>Reduce file size with quality controls.</small></div></div>
+      <div class="col-6 col-lg-3"><div class="feature-card"><span class="feature-icon blue"><i class="fa-solid fa-up-down-left-right"></i></span><strong>Resize</strong><small>Set exact dimensions and keep proportions.</small></div></div>
+      <div class="col-6 col-lg-3"><div class="feature-card"><span class="feature-icon orange"><i class="fa-solid fa-crop-simple"></i></span><strong>Crop & edit</strong><small>Crop ratios, rotate, flip and adjust.</small></div></div>
+      <div class="col-6 col-lg-3"><div class="feature-card"><span class="feature-icon green"><i class="fa-solid fa-arrows-rotate"></i></span><strong>Convert</strong><small>Export as JPEG, PNG or WebP.</small></div></div>
+    </div>
+  </section>
+
+  <section class="container pb-5" aria-labelledby="tool-directory-title">
+    <div class="section-heading mb-3"><div><span class="eyebrow">INDIVIDUAL TOOLS</span><h2 class="h3 fw-bold mt-2 mb-1" id="tool-directory-title">Choose a focused image tool</h2><p class="text-secondary mb-0">Each tool has its own guide and direct path to the workspace.</p></div></div>
+    <div class="seo-related-grid">
+      <a class="seo-related-link" href="compress-image/">Image compressor</a><a class="seo-related-link" href="resize-image/">Image resizer</a><a class="seo-related-link" href="convert-image/">Image converter</a><a class="seo-related-link" href="crop-image/">Image cropper</a><a class="seo-related-link" href="rotate-flip-image/">Rotate & flip images</a><a class="seo-related-link" href="batch-image-editor/">Batch image editor</a>
     </div>
   </section>
   <section class="privacy-section py-5"><div class="container text-center"><div class="privacy-symbol"><i class="fa-solid fa-user-shield"></i></div><h2 class="h4 fw-bold mt-3">Your images stay on your device.</h2><p class="text-secondary mb-0 mx-auto privacy-copy">ImageKit uses your browser's image and canvas features to process files. Images are not uploaded to an ImageKit application server. External CDN requests load the interface libraries.</p></div></section>
