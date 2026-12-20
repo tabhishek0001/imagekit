@@ -40,15 +40,16 @@ Supported image processing runs in your browser using the Canvas API. The app do
 Version 1.0.0 — MVP implementation in QA. Complete the manual test plan before public release.
 
 
-## Indexable tool pages and shared UI standard
-ImageKit has separate crawlable landing pages for:
-- `/imagekit/compress-image/`
-- `/imagekit/resize-image/`
-- `/imagekit/convert-image/`
-- `/imagekit/crop-image/`
-- `/imagekit/rotate-flip-image/`
-- `/imagekit/batch-image-editor/`
 
-Each page has a distinct canonical URL, title, description, H1, Open Graph/Twitter metadata, WebApplication/BreadcrumbList/FAQPage structured data, useful instructions and crawlable links to related tools. Keep the actual workspace first on the homepage; tool guides link directly to it.
+## Dedicated, indexable tool pages
+Every core task has a separate static HTML URL with its own canonical, title, description, H1, Open Graph/Twitter metadata, WebApplication and BreadcrumbList structured data, tool-specific instructions, FAQs and crawlable related-tool links:
+- `/compress-image/`
+- `/resize-image/`
+- `/convert-image/`
+- `/crop-image/`
+- `/rotate-flip-image/`
+- `/batch-image-editor/`
 
-Design standard: mobile-first and task-first, Doc Sansar emerald branding, touch-friendly controls, visible keyboard focus, reduced-motion support, meaningful tool-specific content and honest privacy/format limitations. Do not create thin doorway pages or claim unsupported features.
+Each dedicated page includes the working editor, preconfigured for its task. The homepage is a crawlable directory linking directly to each page and retains the all-in-one batch workspace. All pages reuse the same browser-side processing engine; there are no duplicate processing implementations.
+
+SEO principles: useful original content, descriptive URLs, consistent canonical and sitemap URLs, crawlable HTML anchors, clear page purpose, accurate product claims and a usable mobile experience. Structured data describes visible page content; it does not guarantee enhanced search results.
