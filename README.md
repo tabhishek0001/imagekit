@@ -38,3 +38,18 @@ Supported image processing runs in your browser using the Canvas API. The app do
 
 ## Status
 Version 1.0.0 — MVP implementation in QA. Complete the manual test plan before public release.
+
+
+
+## Dedicated, indexable tool pages
+Every core task has a separate static HTML URL with its own canonical, title, description, H1, Open Graph/Twitter metadata, WebApplication and BreadcrumbList structured data, tool-specific instructions, FAQs and crawlable related-tool links:
+- `/compress-image/`
+- `/resize-image/`
+- `/convert-image/`
+- `/crop-image/`
+- `/rotate-flip-image/`
+- `/batch-image-editor/`
+
+Each dedicated page includes the working editor, preconfigured for its task. The homepage is a crawlable directory linking directly to each page and retains the all-in-one batch workspace. All pages reuse the same browser-side processing engine; there are no duplicate processing implementations.
+
+SEO principles: useful original content, descriptive URLs, consistent canonical and sitemap URLs, crawlable HTML anchors, clear page purpose, accurate product claims and a usable mobile experience. Structured data describes visible page content; it does not guarantee enhanced search results.

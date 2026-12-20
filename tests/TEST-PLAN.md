@@ -45,3 +45,17 @@ Use non-sensitive sample images. Test current Chrome, Firefox and Edge where ava
 - [ ] Confirm no image content is stored in localStorage or IndexedDB.
 - [ ] Confirm keyboard can activate the file picker.
 - [ ] Confirm labels, focus states and status messages are usable.
+
+
+## SEO and task-first navigation
+- [ ] Each ImageKit tool URL has a unique title, meta description, canonical URL and H1.
+- [ ] Each tool page has valid WebApplication, BreadcrumbList and FAQPage JSON-LD.
+- [ ] Homepage workspace appears before feature descriptions and tool directory links are crawlable.
+- [ ] Each tool landing page links directly to the workspace and related tools.
+- [ ] Canonical URLs resolve at the configured Doc Sansar deployment path.
+
+## Mobile and accessibility
+- [ ] Verify 320px, 375px, tablet and desktop layouts.
+- [ ] Primary file-selection and process actions are visible without excessive scrolling.
+- [ ] Touch controls are at least 44 CSS pixels where practical.
+- [ ] Keyboard focus is visible and reduced-motion preference is respected.

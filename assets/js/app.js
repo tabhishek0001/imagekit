@@ -195,8 +195,51 @@
   ['quality', 'brightness', 'contrast'].forEach((id) => $('#' + id).addEventListener('input', updateRangeLabels));
   ['format', 'crop-ratio', 'max-width', 'max-height', 'background', 'rotation', 'flip-h', 'flip-v', 'quality', 'brightness', 'contrast'].forEach((id) => $('#' + id).addEventListener('change', clearOutputs));
   $('#reset-settings').addEventListener('click', () => {
-    $('#format').value = 'image/webp'; $('#quality').value = 82; $('#crop-ratio').value = 'free'; $('#max-width').value = ''; $('#max-height').value = ''; $('#background').value = '#ffffff'; $('#rotation').value = '0'; $('#flip-h').checked = false; $('#flip-v').checked = false; $('#brightness').value = 100; $('#contrast').value = 100; updateRangeLabels(); clearOutputs(); setStatus('Output settings reset.');
+    $('#format').value = 'image/webp'; $('#quality').value = 82; $('#crop-ratio').value = 'free'; $('#max-width').value = ''; $('#max-height').value = ''; $('#background').value = '#ffffff'; $('#rotation').value = '0'; $('#flip-h').checked = false; $('#flip-v').checked = false; $('#brightness').value = 100; $('#contrast').value = 100;
+    applyToolMode(); clearOutputs(); setStatus('Settings reset to the recommended defaults for this tool.');
   });
-  $('#year').textContent = new Date().getFullYear();
-  updateRangeLabels(); renderFiles();
+
+  const activeTool = document.body.dataset.tool || 'batch';
+  const toolModes = {
+    compress: { title: 'Compress images online', desc: 'Choose an output format and quality level. Optional maximum dimensions can further reduce file size.', visible: ['format','quality','dimensions'], defaults: { format:'image/webp', quality:'76' } },
+    resize: { title: 'Resize images online', desc: 'Set a maximum width, height or both. Images keep their original proportions and are never enlarged.', visible: ['dimensions','format','quality'], defaults: { format:'image/webp', quality:'88' } },
+    convert: { title: 'Convert image formats', desc: 'Convert supported images to WebP, JPEG, PNG or AVIF when your browser supports the requested encoder.', visible: ['format','quality','background'], defaults: { format:'image/webp', quality:'90' } },
+    crop: { title: 'Crop images online', desc: 'Choose a centered aspect ratio for consistent thumbnails, profile images, presentations and social graphics.', visible: ['crop','format','quality'], defaults: { crop:'1:1', format:'image/webp', quality:'88' } },
+    rotate: { title: 'Rotate and flip images', desc: 'Correct orientation or create a mirrored image with independent horizontal and vertical flip controls.', visible: ['rotation','flip','format','quality'], defaults: { rotation:'0', format:'image/webp', quality:'90' } },
+    batch: { title: 'Batch image editor', desc: 'Apply format, quality, crop, resize, rotation, flip and tonal adjustments to multiple images in one run.', visible: ['format','quality','crop','dimensions','background','rotation','flip','adjustments'], defaults: { format:'image/webp', quality:'82' } }
+  };
+  const applyToolMode = () => {
+    const mode = toolModes[activeTool] || toolModes.batch;
+    const heading = $('#tool-heading');
+    const description = $('#tool-description');
+    if (heading) heading.textContent = mode.title;
+    if (description) description.textContent = mode.desc;
+    Object.entries(mode.defaults).forEach(([key, value]) => {
+      const control = ({format:'#format',quality:'#quality',crop:'#crop-ratio',rotation:'#rotation'})[key];
+      if (control && $(control)) $(control).value = value;
+    });
+    document.querySelectorAll('[data-setting]').forEach((group) => {
+      group.hidden = !mode.visible.includes(group.dataset.setting);
+    });
+    const multi = activeTool === 'batch' || activeTool === 'compress' || activeTool === 'resize' || activeTool === 'convert' || activeTool === 'crop' || activeTool === 'rotate';
+    $('#file-input').multiple = multi;
+    const descriptions = {
+      compress: 'Select images to compress. Multiple files use the same quality and format settings.',
+      resize: 'Select images to resize. Set either dimension or both to constrain the output size.',
+      convert: 'Select images to convert. Output support depends on your browser.',
+      crop: 'Select images to crop using the same centered aspect ratio.',
+      rotate: 'Select images to rotate or flip using the same orientation settings.',
+      batch: 'Select multiple images and apply a consistent set of edits.'
+    };
+    const hint = $('#drop-hint');
+    if (hint) hint.textContent = descriptions[activeTool] || descriptions.batch;
+    const title = $('#drop-title');
+    if (title) title.textContent = activeTool === 'batch' ? 'Drop images here or browse files' : 'Choose images to ' + ({compress:'compress',resize:'resize',convert:'convert',crop:'crop',rotate:'rotate or flip'}[activeTool] || 'edit');
+    updateRangeLabels();
+  };
+
+  window.addEventListener('pagehide', () => { state.files.forEach((entry) => URL.revokeObjectURL(entry.url)); state.outputs.forEach((item) => URL.revokeObjectURL(item.url)); });
+  const yearElement = $('#year');
+  if (yearElement) yearElement.textContent = new Date().getFullYear();
+  applyToolMode(); updateRangeLabels(); renderFiles();
 })();
