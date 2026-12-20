@@ -195,7 +195,8 @@
   ['quality', 'brightness', 'contrast'].forEach((id) => $('#' + id).addEventListener('input', updateRangeLabels));
   ['format', 'crop-ratio', 'max-width', 'max-height', 'background', 'rotation', 'flip-h', 'flip-v', 'quality', 'brightness', 'contrast'].forEach((id) => $('#' + id).addEventListener('change', clearOutputs));
   $('#reset-settings').addEventListener('click', () => {
-    $('#format').value = 'image/webp'; $('#quality').value = 82; $('#crop-ratio').value = 'free'; $('#max-width').value = ''; $('#max-height').value = ''; $('#background').value = '#ffffff'; $('#rotation').value = '0'; $('#flip-h').checked = false; $('#flip-v').checked = false; $('#brightness').value = 100; $('#contrast').value = 100; updateRangeLabels(); clearOutputs(); setStatus('Output settings reset.');
+    $('#format').value = 'image/webp'; $('#quality').value = 82; $('#crop-ratio').value = 'free'; $('#max-width').value = ''; $('#max-height').value = ''; $('#background').value = '#ffffff'; $('#rotation').value = '0'; $('#flip-h').checked = false; $('#flip-v').checked = false; $('#brightness').value = 100; $('#contrast').value = 100;
+    applyToolMode(); clearOutputs(); setStatus('Settings reset to the recommended defaults for this tool.');
   });
 
   const activeTool = document.body.dataset.tool || 'batch';
